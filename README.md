@@ -33,3 +33,7 @@ python report.py runs/one-hour.csv
 Each provider receives its first poll immediately and its 60th at minute 59. A full day uses `--ticks 1440`. The setup statements create a table in each database. Subsequent polls are read-only. Use write-capable setup credentials and read-only replay credentials if available. The runner writes each pair of results immediately and refuses to overwrite an output file. Stop it with Ctrl-C. Delete the disposable databases through their providers when you finish to end any continuing charges.
 
 For a cost comparison, collect time-aligned billing exports as well as the replay CSV. Follow [the billing procedure](METHODOLOGY.md#billing-procedure) before extrapolating from a short run. No hosted results from this replay are included in this release.
+
+## Recover one deleted order
+
+[Run the local selective recovery example](examples/selective-order-recovery/). Restore a pre-deletion dump into a separate database, bring back one missing order, and verify a newer order and a later shipment update both survive.

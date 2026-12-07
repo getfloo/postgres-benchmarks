@@ -1,0 +1,3 @@
+101|Desk lamp|3200|paid
+102|Notebook|800|shipped
+103|Book stand|2100|paid

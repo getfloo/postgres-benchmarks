@@ -1,0 +1,2 @@
+102|Notebook|800|shipped
+103|Book stand|2100|paid
