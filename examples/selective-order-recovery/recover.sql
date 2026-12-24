@@ -8,13 +8,14 @@ SELECT order_id, item, amount_cents, status
 FROM recovered WHERE order_id = 101
 ON CONFLICT (order_id) DO NOTHING;
 
+-- Compare the entire row, including the delivery default applied during staging.
 -- An identical retry succeeds. An occupied ID with different data needs review.
 DO $$
 BEGIN
     IF (SELECT count(*) FROM recovered) <> 1 OR NOT EXISTS (
         SELECT FROM recovered r JOIN orders o USING (order_id)
         WHERE r.order_id = 101
-          AND (r.item, r.amount_cents, r.status) = (o.item, o.amount_cents, o.status)
+          AND ROW(r.*) IS NOT DISTINCT FROM ROW(o.*)
     ) THEN
         RAISE EXCEPTION 'Order 101 could not be recovered exactly';
     END IF;
