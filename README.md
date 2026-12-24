@@ -36,4 +36,4 @@ For a cost comparison, collect time-aligned billing exports as well as the repla
 
 ## Recover one deleted order
 
-[Run the local selective recovery example](examples/selective-order-recovery/). Restore a pre-deletion dump into a separate database, bring back one missing order, and verify a newer order and a later shipment update both survive.
+[Run the local selective recovery example](examples/selective-order-recovery/). Restore one order after a required field changes, reject an occupied ID with a different delivery choice, test an older app writer and move the result to an empty database.
